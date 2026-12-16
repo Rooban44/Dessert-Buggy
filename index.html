@@ -120,6 +120,10 @@ function update(dt){
   if(S.cp>=L.path.length){
    S.score+=Math.round(S.t)*5+Math.round(S.stab)*2+(S.fuel!==null?Math.round(S.fuel)*2:0);
    totalScore+=S.score;state=(lvl>=LEVELS.length-1)?'win':'levelwin';return}}
+ S.t-=dt;S.msgT-=dt;
+ if(S.stab<=0){state='lose';S.why='Your buggy rolled over! Hold the firm lines and ease off in dunes.'}
+ else if(S.t<=0){state='lose';S.why='Time ran out.'}
+ else if(S.fuel!==null&&S.fuel<=0&&sp<8){state='lose';S.why='Out of fuel! Firm lines burn less.'}
 }
 </script>
 </body>
