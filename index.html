@@ -47,6 +47,13 @@ document.querySelectorAll('#touch button').forEach(b=>{const k=tmap[b.dataset.k]
 document.getElementById('rs').onclick=restartAll;
 cv.addEventListener('pointerdown',startPress);
 
+const LEVELS=[
+{name:'Level 1: Dune Basics',time:50,fuel:null,wind:false,
+ path:[[80,500],[250,470],[420,400],[300,280],[480,180],[700,120]],
+ dunes:[[560,330,90,50,0],[200,180,80,45,0],[640,430,100,50,0],[110,340,55,70,0],[380,310,45,30,0]],
+ rocks:[[520,470],[150,420],[600,220],[360,120],[720,300]],pads:[],
+ tip:'Follow the pale packed-sand line. Dunes drain stability if you hit them fast.'},
+];
 </script>
 </body>
 </html>
