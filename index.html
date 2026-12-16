@@ -107,6 +107,9 @@ function update(dt){
  if(Math.abs(lat)>55)S.stab-=(Math.abs(lat)-55)*0.2*dt;
  if(tr==='firm')S.stab=Math.min(100,S.stab+9*dt);
  else if(tr==='sand'&&sp<110)S.stab=Math.min(100,S.stab+2*dt);
+ // rocks
+ for(const r of L.rocks){const d=Math.hypot(c.x-r[0],c.y-r[1]);if(d<24){const nx=(c.x-r[0])/(d||1),ny=(c.y-r[1])/(d||1);c.x=r[0]+nx*24;c.y=r[1]+ny*24;const v=Math.hypot(c.vx,c.vy);if(v>40&&S.hit<=0){S.stab-=18;S.hit=.5;S.shake=.25}c.vx=nx*v*.4;c.vy=ny*v*.4}}
+ S.hit-=dt;S.shake-=dt;
 }
 </script>
 </body>
