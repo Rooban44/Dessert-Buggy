@@ -74,6 +74,11 @@ function startPress(){
  else if(state==='levelwin'){lvl++;load(lvl);state='play'}
  else if(state==='win'||state==='lose'){if(state==='lose'){load(lvl);state='play'}else restartAll()}
 }
+function terrain(x,y){
+ for(const d of S.L.dunes){if(d[4]!==0&&d[4]!==S.wind)continue;const dx=(x-d[0])/d[2],dy=(y-d[1])/d[3];if(dx*dx+dy*dy<1)return 'dune'}
+ for(const c of S.firm){const dx=x-c[0],dy=y-c[1];if(dx*dx+dy*dy<30*30)return 'firm'}
+ return 'sand';
+}
 </script>
 </body>
 </html>
