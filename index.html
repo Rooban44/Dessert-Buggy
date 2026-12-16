@@ -161,6 +161,20 @@ function draw(){
  ctx.restore();
  hud();
 }
+function bar(x,y,w,v,col,label){ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(x,y,w,12);ctx.fillStyle=col;ctx.fillRect(x,y,w*Math.max(0,v),12);ctx.fillStyle='#fff';ctx.font='11px system-ui';ctx.textAlign='left';ctx.fillText(label,x+4,y+10)}
+function hud(){
+ ctx.fillStyle='rgba(30,20,10,.65)';ctx.fillRect(0,0,W,40);
+ ctx.fillStyle='#fff';ctx.font='bold 14px system-ui';ctx.textAlign='left';
+ ctx.fillText(S.L.name,10,16);
+ ctx.fillText('Score '+(totalScore+S.score),10,33);
+ ctx.fillStyle=S.t<10?'#ff7a5c':'#fff';ctx.fillText('⏱ '+Math.max(0,S.t).toFixed(1)+'s',210,16);
+ ctx.fillStyle='#fff';ctx.fillText('CP '+Math.min(S.cp,S.L.path.length-1)+'/'+(S.L.path.length-1),210,33);
+ bar(300,6,170,S.stab/100,S.stab<30?'#e03a2b':'#3cb371','Stability '+Math.round(S.stab));
+ if(S.fuel!==null)bar(300,23,170,S.fuel/100,'#e0a52b','Fuel '+Math.round(S.fuel));
+ if(S.L.wind){ctx.fillStyle='#8fc4ff';ctx.font='bold 14px system-ui';ctx.fillText('💨 Wind '+S.wind,500,16)}
+ const tr=terrain(S.car.x,S.car.y);ctx.fillStyle='#fff';ctx.font='13px system-ui';ctx.fillText('Ground: '+(tr==='firm'?'firm line ✔':tr==='dune'?'DUNE ⚠':'loose sand'),500,33);
+ if(S.msgT>0&&state==='play'){ctx.fillStyle='rgba(30,20,10,.7)';ctx.fillRect(100,H-44,W-200,30);ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='14px system-ui';ctx.fillText(S.msg,W/2,H-24)}
+}
 </script>
 </body>
 </html>
