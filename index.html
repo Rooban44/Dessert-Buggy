@@ -60,6 +60,20 @@ const LEVELS=[
  pads:[[150,440],[500,330]],
  tip:'Drive over the ◆ pads to flip the wind and shift the dunes. Fuel is capped.'}
 ];
+let S;
+let totalScore=0,lvl=0,state='menu';
+function circlesFrom(path){const out=[];for(let i=0;i<path.length-1;i++){const[a,b]=[path[i],path[i+1]];const d=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let t=0;t<d;t+=16){out.push([a[0]+(b[0]-a[0])*t/d,a[1]+(b[1]-a[1])*t/d])}}out.push(path[path.length-1]);return out}
+function load(n){
+ const L=LEVELS[n];
+ S={L,firm:circlesFrom(L.path),car:{x:L.path[0][0],y:L.path[0][1],a:-0.15,vx:0,vy:0},
+  stab:100,fuel:L.fuel,t:L.time,cp:1,wind:'A',padLock:false,score:0,hit:0,msg:L.tip,msgT:5,shake:0};
+}
+function restartAll(){totalScore=0;lvl=0;load(0);state='menu'}
+function startPress(){
+ if(state==='menu')state='play';
+ else if(state==='levelwin'){lvl++;load(lvl);state='play'}
+ else if(state==='win'||state==='lose'){if(state==='lose'){load(lvl);state='play'}else restartAll()}
+}
 </script>
 </body>
 </html>
