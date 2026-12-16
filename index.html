@@ -22,4 +22,17 @@ button{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:10
 @media (pointer:coarse){#touch{display:flex}}
 </style>
 </head>
+<body>
+<h1>🏜️ Desert Buggy</h1>
+<div id="wrap">
+<canvas id="c" width="800" height="560"></canvas>
+<div class="row">
+<span class="hint">Arrows / WASD to drive · Space to start · R to restart</span>
+<button id="rs">Restart</button>
+</div>
+<div class="row" id="touch">
+<button data-k="left">◀</button><button data-k="up">Gas</button><button data-k="down">Brake</button><button data-k="right">▶</button>
+</div>
+</div>
+</body>
 </html>
