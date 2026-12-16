@@ -151,6 +151,15 @@ function draw(){
  // guide arrow
  const c=S.car,cp=L.path[S.cp];
  if(S.cp<L.path.length){const ang=Math.atan2(cp[1]-c.y,cp[0]-c.x);ctx.save();ctx.translate(c.x,c.y);ctx.rotate(ang);ctx.fillStyle='rgba(224,58,43,.8)';ctx.beginPath();ctx.moveTo(44,0);ctx.lineTo(32,-6);ctx.lineTo(32,6);ctx.fill();ctx.restore()}
+ // buggy
+ ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.a);
+ ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(-13,-9,28,20);
+ ctx.fillStyle='#222';[[-9,-11],[-9,7],[8,-11],[8,7]].forEach(w=>ctx.fillRect(w[0],w[1],8,5));
+ ctx.fillStyle=S.hit>0?'#fff':'#d8421a';ctx.fillRect(-12,-8,26,16);
+ ctx.fillStyle='#ffd23f';ctx.fillRect(2,-5,8,10);ctx.fillStyle='#333';ctx.fillRect(-14,-6,3,12);
+ ctx.restore();
+ ctx.restore();
+ hud();
 }
 </script>
 </body>
