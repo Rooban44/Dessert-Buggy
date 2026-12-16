@@ -134,6 +134,16 @@ function draw(){
  // firm lines
  ctx.fillStyle='#f6e8c4';for(const c of S.firm){ctx.beginPath();ctx.arc(c[0],c[1],28,0,7);ctx.fill()}
  ctx.strokeStyle='rgba(120,80,30,.25)';ctx.setLineDash([8,10]);ctx.lineWidth=2;ctx.beginPath();L.path.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();ctx.setLineDash([]);
+ // dunes
+ for(const d of L.dunes){const act=d[4]===0||d[4]===S.wind;
+  ctx.beginPath();ctx.ellipse(d[0],d[1],d[2],d[3],0,0,7);
+  if(act){ctx.fillStyle='#b98a4a';ctx.fill();ctx.strokeStyle='#8a5e2a';ctx.lineWidth=3;ctx.stroke();
+   ctx.beginPath();ctx.ellipse(d[0],d[1]-d[3]*.2,d[2]*.7,d[3]*.45,0,Math.PI,0);ctx.strokeStyle='rgba(255,235,190,.7)';ctx.stroke()}
+  else{ctx.setLineDash([5,6]);ctx.strokeStyle='rgba(90,60,20,.35)';ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([])}}
+ // rocks
+ for(const r of L.rocks){ctx.fillStyle='#6b6258';ctx.beginPath();ctx.arc(r[0],r[1],14,0,7);ctx.fill();ctx.fillStyle='#8c8377';ctx.beginPath();ctx.arc(r[0]-4,r[1]-4,6,0,7);ctx.fill()}
+ // pads
+ for(const p of L.pads){ctx.fillStyle='#2b7de0';ctx.save();ctx.translate(p[0],p[1]);ctx.rotate(Math.PI/4);ctx.fillRect(-12,-12,24,24);ctx.restore();ctx.fillStyle='#fff';ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.fillText('◆',p[0],p[1]+5)}
 }
 </script>
 </body>
