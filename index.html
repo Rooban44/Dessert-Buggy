@@ -182,6 +182,18 @@ function overlay(t1,t2,t3){
  t2.split('\n').forEach((l,i)=>ctx.fillText(l,W/2,250+i*26));
  ctx.fillStyle='#ffd23f';ctx.font='bold 18px system-ui';ctx.fillText(t3,W/2,430);
 }
+let last=performance.now();
+function loop(now){
+ const dt=Math.min(.033,(now-last)/1000);last=now;
+ if(state==='play')update(dt);
+ draw();
+ if(state==='menu')overlay('DESERT BUGGY','Race through the dunes by choosing stable lines.\nPale firm lines keep you grippy and recharge stability.\nDunes and rocks hurt if you hit them fast.\nReach every checkpoint before time (or fuel) runs out.\n\n'+S.L.tip,'Press Space or tap to start');
+ else if(state==='levelwin')overlay('LEVEL CLEAR!','Level score: '+S.score+'\nTotal: '+totalScore+'\nNext: '+LEVELS[lvl+1].name+'\n'+LEVELS[lvl+1].tip,'Press Space or tap for Level 2');
+ else if(state==='win')overlay('YOU WIN! 🏆','Both stages conquered.\nFinal score: '+totalScore,'Press Space or tap to play again');
+ else if(state==='lose')overlay('WIPEOUT','S.why'===0?'':S.why+'\nScore so far: '+(totalScore),'Press Space or tap to retry level');
+ requestAnimationFrame(loop);
+}
+load(0);requestAnimationFrame(loop);
 </script>
 </body>
 </html>
