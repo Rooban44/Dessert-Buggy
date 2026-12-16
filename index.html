@@ -110,6 +110,16 @@ function update(dt){
  // rocks
  for(const r of L.rocks){const d=Math.hypot(c.x-r[0],c.y-r[1]);if(d<24){const nx=(c.x-r[0])/(d||1),ny=(c.y-r[1])/(d||1);c.x=r[0]+nx*24;c.y=r[1]+ny*24;const v=Math.hypot(c.vx,c.vy);if(v>40&&S.hit<=0){S.stab-=18;S.hit=.5;S.shake=.25}c.vx=nx*v*.4;c.vy=ny*v*.4}}
  S.hit-=dt;S.shake-=dt;
+ // pads
+ let onPad=false;
+ for(const p of L.pads){if(Math.hypot(c.x-p[0],c.y-p[1])<22){onPad=true;if(!S.padLock){S.wind=S.wind==='A'?'B':'A';S.padLock=true;S.msg='Wind shifted to '+S.wind+'! Dunes moved.';S.msgT=2.5}}}
+ if(!onPad)S.padLock=false;
+ // checkpoints
+ const cp=L.path[S.cp];
+ if(Math.hypot(c.x-cp[0],c.y-cp[1])<36){S.score+=100;S.cp++;S.msg='Checkpoint!';S.msgT=1.2;
+  if(S.cp>=L.path.length){
+   S.score+=Math.round(S.t)*5+Math.round(S.stab)*2+(S.fuel!==null?Math.round(S.fuel)*2:0);
+   totalScore+=S.score;state=(lvl>=LEVELS.length-1)?'win':'levelwin';return}}
 }
 </script>
 </body>
