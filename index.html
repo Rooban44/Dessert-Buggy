@@ -144,6 +144,13 @@ function draw(){
  for(const r of L.rocks){ctx.fillStyle='#6b6258';ctx.beginPath();ctx.arc(r[0],r[1],14,0,7);ctx.fill();ctx.fillStyle='#8c8377';ctx.beginPath();ctx.arc(r[0]-4,r[1]-4,6,0,7);ctx.fill()}
  // pads
  for(const p of L.pads){ctx.fillStyle='#2b7de0';ctx.save();ctx.translate(p[0],p[1]);ctx.rotate(Math.PI/4);ctx.fillRect(-12,-12,24,24);ctx.restore();ctx.fillStyle='#fff';ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.fillText('◆',p[0],p[1]+5)}
+ // checkpoints
+ L.path.forEach((p,i)=>{if(i===0)return;const next=i===S.cp,done=i<S.cp;
+  ctx.beginPath();ctx.arc(p[0],p[1],30,0,7);ctx.lineWidth=next?5:2;ctx.strokeStyle=done?'rgba(60,160,80,.6)':next?'#e03a2b':'rgba(80,60,40,.35)';ctx.stroke();
+  ctx.fillStyle=ctx.strokeStyle;ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.fillText(i===L.path.length-1?'🏁':i,p[0],p[1]+5)});
+ // guide arrow
+ const c=S.car,cp=L.path[S.cp];
+ if(S.cp<L.path.length){const ang=Math.atan2(cp[1]-c.y,cp[0]-c.x);ctx.save();ctx.translate(c.x,c.y);ctx.rotate(ang);ctx.fillStyle='rgba(224,58,43,.8)';ctx.beginPath();ctx.moveTo(44,0);ctx.lineTo(32,-6);ctx.lineTo(32,6);ctx.fill();ctx.restore()}
 }
 </script>
 </body>
