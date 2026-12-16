@@ -79,6 +79,28 @@ function terrain(x,y){
  for(const c of S.firm){const dx=x-c[0],dy=y-c[1];if(dx*dx+dy*dy<30*30)return 'firm'}
  return 'sand';
 }
+function update(dt){
+ const c=S.car,L=S.L;
+ const up=keys.arrowup||keys.w,dn=keys.arrowdown||keys.s,lf=keys.arrowleft||keys.a,rt=keys.arrowright||keys.d;
+ const tr=terrain(c.x,c.y);
+ const fx=Math.cos(c.a),fy=Math.sin(c.a),rx=-fy,ry=fx;
+ let fw=c.vx*fx+c.vy*fy,lat=c.vx*rx+c.vy*ry;
+ const speed=Math.hypot(c.vx,c.vy);
+ const hasFuel=S.fuel===null||S.fuel>0;
+ const maxV=tr==='dune'?110:tr==='sand'?190:250;
+ if(up&&hasFuel){fw+=260*dt;if(S.fuel!==null)S.fuel=Math.max(0,S.fuel-(tr==='firm'?7:12)*dt)}
+ if(dn)fw-=320*dt;
+ fw=Math.max(-70,fw);
+ if(fw>maxV)fw-=(fw-maxV)*Math.min(1,4*dt);
+ fw*=1-(tr==='dune'?1.6:tr==='sand'?0.45:0.25)*dt;
+ const grip=tr==='firm'?10:tr==='sand'?4:5;
+ lat*=Math.max(0,1-grip*dt);
+ const steer=(rt?1:0)-(lf?1:0);
+ c.a+=steer*2.6*Math.min(1,speed/70)*dt*(fw<0?-1:1);
+ const nfx=Math.cos(c.a),nfy=Math.sin(c.a);
+ c.vx=fw*nfx+lat*(-nfy);c.vy=fw*nfy+lat*nfx;
+ c.x+=c.vx*dt;c.y+=c.vy*dt;
+}
 </script>
 </body>
 </html>
