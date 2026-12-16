@@ -100,6 +100,13 @@ function update(dt){
  const nfx=Math.cos(c.a),nfy=Math.sin(c.a);
  c.vx=fw*nfx+lat*(-nfy);c.vy=fw*nfy+lat*nfx;
  c.x+=c.vx*dt;c.y+=c.vy*dt;
+ if(c.x<12||c.x>W-12||c.y<12||c.y>H-12){c.x=Math.min(W-12,Math.max(12,c.x));c.y=Math.min(H-12,Math.max(12,c.y));c.vx*=-0.4;c.vy*=-0.4;S.stab-=10*dt*4;}
+ // stability
+ const sp=Math.hypot(c.vx,c.vy);
+ if(tr==='dune'&&sp>90)S.stab-=(sp-70)*0.22*dt*1.6;
+ if(Math.abs(lat)>55)S.stab-=(Math.abs(lat)-55)*0.2*dt;
+ if(tr==='firm')S.stab=Math.min(100,S.stab+9*dt);
+ else if(tr==='sand'&&sp<110)S.stab=Math.min(100,S.stab+2*dt);
 }
 </script>
 </body>
