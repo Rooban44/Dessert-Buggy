@@ -175,6 +175,13 @@ function hud(){
  const tr=terrain(S.car.x,S.car.y);ctx.fillStyle='#fff';ctx.font='13px system-ui';ctx.fillText('Ground: '+(tr==='firm'?'firm line ✔':tr==='dune'?'DUNE ⚠':'loose sand'),500,33);
  if(S.msgT>0&&state==='play'){ctx.fillStyle='rgba(30,20,10,.7)';ctx.fillRect(100,H-44,W-200,30);ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='14px system-ui';ctx.fillText(S.msg,W/2,H-24)}
 }
+function overlay(t1,t2,t3){
+ ctx.fillStyle='rgba(20,12,6,.75)';ctx.fillRect(0,0,W,H);ctx.textAlign='center';
+ ctx.fillStyle='#ffd9a0';ctx.font='bold 38px system-ui';ctx.fillText(t1,W/2,200);
+ ctx.fillStyle='#fff';ctx.font='17px system-ui';
+ t2.split('\n').forEach((l,i)=>ctx.fillText(l,W/2,250+i*26));
+ ctx.fillStyle='#ffd23f';ctx.font='bold 18px system-ui';ctx.fillText(t3,W/2,430);
+}
 </script>
 </body>
 </html>
