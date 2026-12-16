@@ -40,6 +40,13 @@ const W=800,H=560;
 const keys={};
 addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key===' '){e.preventDefault();startPress()}if(e.key.toLowerCase()==='r')restartAll();if(e.key.startsWith('Arrow'))e.preventDefault()});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
+const tmap={left:'arrowleft',right:'arrowright',up:'arrowup',down:'arrowdown'};
+document.querySelectorAll('#touch button').forEach(b=>{const k=tmap[b.dataset.k];
+ ['pointerdown'].forEach(ev=>b.addEventListener(ev,e=>{e.preventDefault();keys[k]=true;startPress()}));
+ ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false));});
+document.getElementById('rs').onclick=restartAll;
+cv.addEventListener('pointerdown',startPress);
+
 </script>
 </body>
 </html>
